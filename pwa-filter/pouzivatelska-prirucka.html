@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!--
+  Používateľská príručka pre PWA filter — určená na vloženie do Confluence.
+  Postup: otvor tento súbor v prehliadači, Ctrl+A, Ctrl+C a vlož (Ctrl+V)
+  do Confluence editora. Formátovanie (nadpisy, zoznamy, tabuľky) sa zachová.
+-->
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<title>PWA filter — používateľská príručka</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; max-width: 860px; margin: 24px auto; line-height: 1.5; color: #172b4d; }
+  code { background: #f4f5f7; padding: 1px 4px; border-radius: 3px; }
+  table { border-collapse: collapse; }
+  th, td { border: 1px solid #c1c7d0; padding: 6px 10px; text-align: left; }
+  th { background: #f4f5f7; }
+  .img-placeholder { border: 2px dashed #998DD9; background: #EAE6FF; color: #403294;
+    padding: 18px 14px; text-align: center; border-radius: 4px; margin: 12px 0; }
+</style>
+</head>
+<body>
+
+<h1>PWA filter — vyhľadávanie úloh v timesheete</h1>
+
+<p><strong>PWA filter</strong> je malé vylepšenie dialógu <em>Add an Existing Task</em>
+v Project Web App (<code>http://pwa</code>) — toho okna so stromom projektov, cez ktoré si
+do timesheetu pridávate riadky. Štandardný dialóg je malý, nemá vyhľadávanie a úlohy sa
+v ňom hľadajú ťažko. Po jednom kliku na záložku <strong>PWA filter</strong> dostanete:</p>
+
+<ul>
+  <li><strong>vyhľadávanie</strong> — píšete, strom sa hneď filtruje (funguje aj bez diakritiky),</li>
+  <li><strong>väčšie okno</strong> — vidno viac riadkov aj tlačidlá OK/Cancel,</li>
+  <li><strong>automatické načítanie celého stromu</strong> — netreba ručne rozklikávať projekty,</li>
+  <li><strong>uložiteľné množiny úloh</strong> — svoje obvyklé úlohy zaškrtnete jedným klikom.</li>
+</ul>
+
+<p>Nejde o inštaláciu programu — je to tzv. <em>bookmarklet</em>: obyčajná záložka
+v prehliadači, ktorá namiesto adresy stránky obsahuje vylepšenie. Nič sa nesťahuje
+z internetu, nič sa neinštaluje do počítača a kedykoľvek ju viete zmazať ako každú inú záložku.</p>
+
+<h2>Inštalácia (raz, trvá minútu)</h2>
+
+<ol>
+  <li>Otvorte inštalačnú stránku:
+      <a href="https://ditec-turcan.github.io/pwa-filter/">https://ditec-turcan.github.io/pwa-filter/</a></li>
+  <li>Zobrazte si panel obľúbených položiek — stlačte <strong>Ctrl + Shift + B</strong>
+      (funguje v Edge aj Chrome). Panel je lišta pod adresným riadkom.</li>
+  <li><strong>Modré tlačidlo „PWA filter“ na stránke chyťte myšou a pretiahnite na panel
+      obľúbených.</strong> Tým je hotovo — na paneli pribudla záložka <em>PWA filter</em>.</li>
+</ol>
+
+<p><em>Dôležité:</em> tlačidlo treba naozaj <strong>pretiahnuť myšou</strong> (drag &amp; drop),
+nie naň kliknúť — kliknutie na inštalačnej stránke nič nespraví, vylepšenie funguje len
+na stránke timesheetu.</p>
+
+<p class="img-placeholder">📷 <strong>[OBRÁZOK]</strong> Inštalačná stránka s modrým tlačidlom
+„PWA filter“ a šípkou znázorňujúcou pretiahnutie na panel obľúbených.</p>
+
+<h3>Aktualizácia na novú verziu</h3>
+
+<p>Keď vyjde nová verzia, starú záložku zmažte (pravý klik na ňu → <em>Odstrániť</em>)
+a z inštalačnej stránky pretiahnite novú. Záložka sa sama neaktualizuje.</p>
+
+<h2>Použitie</h2>
+
+<ol>
+  <li>Otvorte svoj timesheet (<code>http://pwa/Timesheet.aspx</code>).</li>
+  <li>Kliknite na <strong>Add Row → Select From Existing Assignments</strong> —
+      otvorí sa dialóg so stromom projektov.</li>
+</ol>
+
+<p class="img-placeholder">📷 <strong>[OBRÁZOK]</strong> Timesheet s otvoreným menu
+<em>Add Row → Select From Existing Assignments</em>.</p>
+
+<ol start="3">
+  <li>Kliknite na záložku <strong>PWA filter</strong> na paneli obľúbených.</li>
+  <li>Okno sa zväčší a objaví sa hláška <em>„Načítavam celý strom úloh…“</em> —
+      počkajte 1–2 sekundy, kým sa strom načíta.</li>
+  <li>Hľadajte, zaškrtávajte a na záver kliknite klasicky na <strong>OK</strong>.</li>
+</ol>
+
+<p>Opakovaný klik na záložku nič nepokazí — len znova zaostrí vyhľadávacie políčko.</p>
+
+<p class="img-placeholder">📷 <strong>[OBRÁZOK]</strong> Vylepšený dialóg po kliknutí na záložku —
+zväčšené okno s vyhľadávacím políčkom, poľom <em>ignorovať prefixy</em> a panelom množín
+(ideálne s popiskami jednotlivých častí).</p>
+
+<h2>Čo všetko okno vie</h2>
+
+<h3>Vyhľadávanie</h3>
+
+<p>Do políčka <em>„Hľadať projekt/úlohu…“</em> stačí písať — strom sa priebežne filtruje.
+Na diakritike a veľkosti písmen nezáleží („elektronicke“ nájde „Elektronické“).
+Keď hľadanému textu vyhovuje názov projektu, zobrazia sa všetky jeho úlohy.
+Kláves <strong>Esc</strong> filter vymaže. Vedľa políčka sa ukazuje počet nájdených úloh.</p>
+
+<p class="img-placeholder">📷 <strong>[OBRÁZOK]</strong> Vyhľadávanie v akcii — napísaný text
+v políčku, vyfiltrovaný strom so zvýraznenou zhodou a počet nájdených úloh.</p>
+
+<h3>Skrývanie nepotrebných položiek</h3>
+
+<ul>
+  <li><strong>ignorovať prefixy</strong> — projekty, ktorých názov začína na zadané texty
+      (čiarkou oddelené, prednastavené <code>xo,swd</code>), sa v strome vôbec nezobrazia.
+      Zoznam si upravte podľa seba a kliknite <em>Použiť</em> — nastavenie sa zapamätá.</li>
+  <li>Položky obsahujúce <strong>„Nevykazovat“</strong> sú skryté automaticky. Ak ich
+      výnimočne potrebujete, zaškrtnite <em>zahrnúť aj položky „Nevykazovat“</em>.</li>
+  <li>Vetvy, v ktorých sa nedá nič zaškrtnúť, sa nezobrazujú vôbec.</li>
+</ul>
+
+<h3>Množiny úloh — obvyklé úlohy jedným klikom</h3>
+
+<p>Ak každý týždeň vykazujete na tie isté úlohy, nemusíte ich hľadať znova:</p>
+
+<table>
+  <tr><th>Tlačidlo</th><th>Čo robí</th></tr>
+  <tr><td><strong>Uložiť</strong></td>
+      <td>Uloží aktuálne zaškrtnuté úlohy pod názvom, ktorý si zvolíte
+          (napr. „môj týždeň“). Množín môže byť ľubovoľne veľa.</td></tr>
+  <tr><td><strong>Použiť</strong></td>
+      <td>Zaškrtne všetky úlohy z vybranej množiny naraz. Ak niektorá úloha už
+          v strome nie je, preskočí sa a zobrazí sa počet (napr. „Nastavené 4/5“).</td></tr>
+  <tr><td><strong>Zmazať</strong></td>
+      <td>Zmaže vybranú množinu (s potvrdením).</td></tr>
+  <tr><td><strong>Prehľad</strong></td>
+      <td>Otvorí okno so zoznamom množín a ich obsahom: ☑ úloha je zaškrtnutá,
+          ☐ je v strome, ale nezaškrtnutá, ✗ už v strome nie je. Pri každej úlohe
+          vidno sivou aj cestu k nej v strome. Množinu možno <em>Použiť</em> aj
+          priamo odtiaľ — stavy sa hneď prekreslia. Okno sa otvorí aj automaticky
+          po <em>Uložiť</em>, takže hneď vidíte, čo sa uložilo.</td></tr>
+</table>
+
+<p>Množiny sa ukladajú vo vašom prehliadači (prežijú jeho zatvorenie aj reštart počítača),
+ale sú viazané na konkrétny prehliadač a počítač — na inom stroji ich treba uložiť znova.</p>
+
+<p class="img-placeholder">📷 <strong>[OBRÁZOK]</strong> Okno <em>Prehľad</em> — vľavo zoznam
+uložených množín, vpravo obsah vybranej so stavmi ☑/☐/✗ a sivými cestami k úlohám.</p>
+
+<h3>Množina z existujúceho timesheetu</h3>
+
+<p>Rýchly spôsob, ako si množinu vytvoriť: otvorte timesheet, v ktorom už riadky máte
+(napr. minulý týždeň), a kliknite na záložku <strong>PWA filter</strong> <em>bez otvoreného
+dialógu</em>. Bookmarklet ponúkne uloženie úloh z tabuľky ako množiny — potom ju v dialógu
+jedným <em>Použiť</em> zaškrtnete.</p>
+
+<p class="img-placeholder">📷 <strong>[OBRÁZOK]</strong> Potvrdzovacie okno po kliknutí na záložku
+na timesheete bez otvoreného dialógu — ponuka uloženia úloh ako množiny.</p>
+
+<h3>Počítadlo</h3>
+
+<p>Pod filtrami sa priebežne ukazuje <em>„Zaškrtnutých úloh: N“</em> — počíta všetky
+zaškrtnuté úlohy v celom strome, aj tie, ktoré sú práve skryté filtrom. Nič sa teda
+nestratí, keď medzi zaškrtávaním meníte hľadaný text.</p>
+
+<h2>Časté otázky</h2>
+
+<p><strong>Klikol som na záložku a nič sa nestalo.</strong><br>
+Vylepšenie funguje na stránke timesheetu: ak je otvorený dialóg
+<em>Add Row → Select From Existing Assignments</em>, vylepší ho; ak dialóg otvorený nie je,
+ponúkne uloženie úloh z timesheetu ako množiny. Na iných stránkach záložka nerobí nič.</p>
+
+<p><strong>Niektoré projekty v strome nevidím.</strong><br>
+Skontrolujte pole <em>ignorovať prefixy</em> — možno sa projekt skrýva kvôli prefixu.
+Prípadne môže ísť o položku „Nevykazovat“ — zaškrtnite
+<em>zahrnúť aj položky „Nevykazovat“</em>.</p>
+
+<p><strong>Je to bezpečné?</strong><br>
+Áno. Celé vylepšenie je uložené priamo v záložke, pri používaní sa nič nesťahuje
+zo siete a funguje len na stránke PWA. Nezasahuje do dát na serveri — len uľahčuje
+zaškrtávanie v okne, ktoré aj tak potvrdzujete tlačidlom OK.</p>
+
+<p><strong>Prestalo to po čase fungovať / vyšla nová verzia.</strong><br>
+Zmažte starú záložku a pretiahnite si novú z inštalačnej stránky
+<a href="https://ditec-turcan.github.io/pwa-filter/">https://ditec-turcan.github.io/pwa-filter/</a>.</p>
+
+</body>
+</html>

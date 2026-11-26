@@ -67,6 +67,7 @@ Opakovaný klik na záložku nič nepokazí — len znova zaostrí vyhľadávaci
 | [`pwa-filter/make-install-html.ps1`](pwa-filter/make-install-html.ps1) | Vygeneruje inštalačnú stránku z min verzie. |
 | [`pwa-filter/pwa-task-filter.install.html`](pwa-filter/pwa-task-filter.install.html) | Generovaná inštalačná stránka — záložka sa inštaluje potiahnutím odkazu. |
 | [`index.html`](index.html) | Kópia inštalačnej stránky pre GitHub Pages (<https://ditec-turcan.github.io/pwa-filter/>). |
+| [`pwa-filter/pouzivatelska-prirucka.html`](pwa-filter/pouzivatelska-prirucka.html) | Používateľská príručka pre Confluence — otvoriť v prehliadači, Ctrl+A, Ctrl+C a vložiť do editora. |
 
 ## Konfigurácia
 
