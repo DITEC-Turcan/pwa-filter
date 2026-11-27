@@ -34,15 +34,21 @@ malý strom projektov bez vyhľadávania — s týmto bookmarkletom dostaneš:
   Zatvoríš ho krížikom, tlačidlom *Zavrieť* alebo klikom mimo okna.
 - **Množina z timesheetu** — klik na záložku bez otvoreného dialógu: ak je na stránke
   timesheet tabuľka, bookmarklet ponúkne uloženie jej úloh (Project Name + Task Name)
-  ako množiny. Tú potom v dialógu jedným „Použiť“ zaškrtneš — páruje sa podľa projektu
-  a názvu úlohy.
+  ako množiny **vrátane Actual hodín za aktuálny týždeň** (Period z banneru).
+  Úlohy potom v dialógu jedným „Použiť“ zaškrtneš — páruje sa podľa projektu a názvu úlohy.
+- **Hodiny za týždeň** — čítanie/zápis ide cez JSGrid API (`UpdateProperties`), nie cez
+  simuláciu klikov (tá hodnoty nezapísala). Ukladajú sa len **Actual** bunky (`TPD_colNa`),
+  dni vždy kanonicky **po–ne**. V `localStorage` (`tsFilterWeekHours`) je Period + `__last__`.
+  Dialóg na timesheete: predvyplniť / uložiť / vymazať hodiny / **Prevziať úlohy z iného TS**
+  (chýbajúce priradenia z iného obdobia do dialógu výberu — hodiny zo zdroja sa neprenášajú).
+  Predvyplnenie mapuje podľa dňa; ak sú bunky plné, ponúkne prepísanie. Potom **Save**.
 - **Počítadlo** — pri checkboxe „Nevykazovat" sa priebežne ukazuje počet zaškrtnutých
   úloh v celom strome (aj tých práve skrytých filtrom) a pri hľadaní počet nájdených.
 
 ## Inštalácia
 
 1. Otvor inštalačnú stránku **<https://ditec-turcan.github.io/pwa-filter/>**
-   (alebo lokálne [`pwa-filter/pwa-task-filter.install.html`](pwa-filter/pwa-task-filter.install.html) — je to tá istá stránka).
+   (lokálne [`index.html`](index.html) — jedna stránka, žiadne ďalšie kópie).
 2. Zobraz si panel obľúbených (`Ctrl+Shift+B`).
 3. **Potiahni modré tlačidlo „PWA filter" myšou na panel obľúbených.**
 
@@ -56,17 +62,26 @@ Celý skript je vložený priamo v záložke — pri používaní sa nič nesťa
 3. Klikni na záložku **PWA filter**.
 4. Počkaj ~2 s na načítanie stromu a hľadaj/zaškrtávaj; na záver klasicky **OK**.
 
-Opakovaný klik na záložku nič nepokazí — len znova zaostrí vyhľadávacie políčko.
+Opakovaný klik na záložku v dialógu nič nepokazí — len znova zaostrí vyhľadávacie políčko.
+
+**Hodiny / úlohy na timesheete (bez dialógu Select From Existing):**
+1. Vyplň Actual na **správnom** týždni → **PWA filter** → *Uložiť množinu + hodiny*.
+2. Neskôr → *Predvyplniť hodiny* → skontroluj po–ne → **Save**.
+3. Prázdny / neúplný týždeň → *Prevziať úlohy…* / *… s hodnotami* → dialóg Add an Existing Task
+   (OK sa skúsi samo); hodiny len do Actual, **Total work** necháva PWA → **Save**.
+4. *Vymazať hodiny na timesheete* — Actual na TS + localStorage (úlohy ostanú).
+5. *Vymazať úlohy z timesheetu* — zmaže riadky na serveri (JSOM/REST `TimeSheetLine.deleteObject` + `update`) a obnoví stránku. Neuložené zmeny v gride sa stratia.
+6. Skúšobné hodnoty: najprv vymaž hodiny/úlohy, potom znova prevziať/uložiť.
 
 ## Súbory
 
 | Súbor | Popis |
 |---|---|
 | [`pwa-filter/pwa-task-filter.js`](pwa-filter/pwa-task-filter.js) | Čitateľný zdrojový kód s komentármi — tu sa robia úpravy. |
-| [`pwa-filter/pwa-task-filter.min.txt`](pwa-filter/pwa-task-filter.min.txt) | Minifikovaná jednoriadková verzia — musí byť funkčne zhodná so zdrojom. |
+| [`pwa-filter/pwa-task-filter.min.txt`](pwa-filter/pwa-task-filter.min.txt) | Minifikovaná jednoriadková verzia — generovaná skriptom `make-min.ps1`, ručne needitovať. |
+| [`pwa-filter/make-min.ps1`](pwa-filter/make-min.ps1) | Vygeneruje min verziu zo zdroja (Closure Compiler; vyžaduje `java` + `pip install closure`). |
 | [`pwa-filter/make-install-html.ps1`](pwa-filter/make-install-html.ps1) | Vygeneruje inštalačnú stránku z min verzie. |
-| [`pwa-filter/pwa-task-filter.install.html`](pwa-filter/pwa-task-filter.install.html) | Generovaná inštalačná stránka — záložka sa inštaluje potiahnutím odkazu. |
-| [`index.html`](index.html) | Kópia inštalačnej stránky pre GitHub Pages (<https://ditec-turcan.github.io/pwa-filter/>). |
+| [`index.html`](index.html) | Jediná inštalačná stránka (GitHub Pages + lokálne pretiahnutie záložky). |
 | [`pwa-filter/pouzivatelska-prirucka.html`](pwa-filter/pouzivatelska-prirucka.html) | Používateľská príručka pre Confluence — otvoriť v prehliadači, Ctrl+A, Ctrl+C a vložiť do editora. |
 
 ## Konfigurácia
@@ -75,6 +90,36 @@ Opakovaný klik na záložku nič nepokazí — len znova zaostrí vyhľadávaci
   default `xo,swd`; ukladá sa do `localStorage` pod kľúčom `tsFilterIgnored`).
 - Rozmerové konštanty zväčšenia okna (v kóde): `DW`, `DH`.
 - Kľúč množín v `localStorage`: `tsFilterPresets`.
+- Kľúč hodín za týždeň: `tsFilterWeekHours` (mapa Period → `{ days, hours, preset }`).
+- Verzia bookmarkletu: konštanta `VER` na začiatku zdrojáka (dátum poslednej zmeny) —
+  zobrazuje sa drobným písmom vpravo hore v paneli dialógu aj v dialógu na timesheete.
 
-Po každej zmene kódu treba úpravu premietnuť do `.min.txt`, spustiť `make-install-html.ps1`
+Po každej zmene kódu treba spustiť `make-min.ps1` (vygeneruje `.min.txt`), potom `make-install-html.ps1`
 a záložku preinstalovať (starú zmazať, novú pretiahnuť z inštalačnej stránky).
+
+## História verzií
+
+Nainštalovanú verziu zistíš priamo v UI — zobrazuje sa drobným písmom vpravo hore
+(v paneli dialógu aj v dialógu na timesheete).
+
+### v 27.11.2026 — hodiny a úlohy na timesheete (autor rozšírenia: **Peter Rada**)
+
+- **Uložiť množinu + hodiny** — množina úloh z timesheetu sa ukladá aj s Actual hodinami
+  za týždeň (`tsFilterWeekHours`, dni kanonicky po–ne, Period z banneru).
+- **Predvyplniť hodiny** — uložené Actual hodiny sa zapíšu späť do gridu cez JSGrid API
+  (`UpdateProperties`); obsadené bunky sa neprepisujú, prepísanie až po potvrdení.
+- **Prevziať úlohy z iného timesheetu** (± *s hodnotami*) — výber zdrojového obdobia,
+  chýbajúce priradenia sa samy zaškrtnú v dialógu *Add an Existing Task* (OK sa skúsi
+  kliknúť samo); vo variante s hodnotami sa po pridaní doplnia aj Actual zo zdroja.
+  Nahrádza pôvodný samostatný bookmarklet „Prevziať úlohy“ ([`bookmarklet.html`](bookmarklet.html)).
+- **Vymazať hodiny na timesheete** — vynuluje Actual bunky + zmaže uložené hodiny v prehliadači.
+- **Vymazať úlohy z timesheetu** — zmaže riadky na serveri (JSOM/REST) a obnoví stránku.
+- Čítanie timesheetu prešlo z DOM tabuľky na JSGrid API (spoľahlivé hodnoty, filtrovanie
+  súčtových riadkov podľa `LineType`).
+- Údržba: zobrazenie verzie v UI, minifikácia generovaná skriptom `make-min.ps1`,
+  jediná inštalačná stránka `index.html`.
+
+### staršie verzie
+
+- Vyhľadávanie a auto-načítanie stromu, ignorované prefixy, skrývanie „Nevykazovat“,
+  zväčšenie okna, množiny úloh + Prehľad, množina z timesheetu (bez hodín), počítadlá.

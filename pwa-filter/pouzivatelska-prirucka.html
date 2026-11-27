@@ -140,8 +140,9 @@ uložených množín, vpravo obsah vybranej so stavmi ☑/☐/✗ a sivými cest
 
 <p>Rýchly spôsob, ako si množinu vytvoriť: otvorte timesheet, v ktorom už riadky máte
 (napr. minulý týždeň), a kliknite na záložku <strong>PWA filter</strong> <em>bez otvoreného
-dialógu</em>. Bookmarklet ponúkne uloženie úloh z tabuľky ako množiny — potom ju v dialógu
-jedným <em>Použiť</em> zaškrtnete.</p>
+dialógu</em>. Otvorí sa ponuka — zvoľte <em>Uložiť množinu + hodiny</em> (uloží úlohy aj
+s Actual hodinami, pozri <em>Novinky</em> nižšie). Množinu potom v dialógu jedným
+<em>Použiť</em> zaškrtnete.</p>
 
 <p class="img-placeholder">📷 <strong>[OBRÁZOK]</strong> Potvrdzovacie okno po kliknutí na záložku
 na timesheete bez otvoreného dialógu — ponuka uloženia úloh ako množiny.</p>
@@ -157,7 +158,8 @@ nestratí, keď medzi zaškrtávaním meníte hľadaný text.</p>
 <p><strong>Klikol som na záložku a nič sa nestalo.</strong><br>
 Vylepšenie funguje na stránke timesheetu: ak je otvorený dialóg
 <em>Add Row → Select From Existing Assignments</em>, vylepší ho; ak dialóg otvorený nie je,
-ponúkne uloženie úloh z timesheetu ako množiny. Na iných stránkach záložka nerobí nič.</p>
+otvorí ponuku práce s úlohami a hodinami (pozri <em>Novinky</em> nižšie).
+Na iných stránkach záložka nerobí nič.</p>
 
 <p><strong>Niektoré projekty v strome nevidím.</strong><br>
 Skontrolujte pole <em>ignorovať prefixy</em> — možno sa projekt skrýva kvôli prefixu.
@@ -166,12 +168,91 @@ Prípadne môže ísť o položku „Nevykazovat“ — zaškrtnite
 
 <p><strong>Je to bezpečné?</strong><br>
 Áno. Celé vylepšenie je uložené priamo v záložke, pri používaní sa nič nesťahuje
-zo siete a funguje len na stránke PWA. Nezasahuje do dát na serveri — len uľahčuje
-zaškrtávanie v okne, ktoré aj tak potvrdzujete tlačidlom OK.</p>
+zo siete a funguje len na stránke PWA. Bežné funkcie (vyhľadávanie, množiny,
+predvyplnenie hodín) nič netrvalé nemenia — zápisy do timesheetu potvrdzujete
+sami tlačidlom OK alebo Save. Jediná výnimka je <em>Vymazať úlohy z timesheetu</em>,
+ktorá maže riadky na serveri — spúšťa sa až po výslovnom potvrdení.</p>
 
 <p><strong>Prestalo to po čase fungovať / vyšla nová verzia.</strong><br>
 Zmažte starú záložku a pretiahnite si novú z inštalačnej stránky
 <a href="https://ditec-turcan.github.io/pwa-filter/">https://ditec-turcan.github.io/pwa-filter/</a>.</p>
+
+<h2>Novinky vo verzii 27. 11. 2026 — hodiny a úlohy priamo na timesheete</h2>
+
+<p>Autorom celého tohto rozšírenia je <strong>Peter Rada</strong>.
+Bookmarklet už nielen uľahčuje výber úloh v dialógu, ale vie pracovať aj s hodinami
+priamo na timesheete — uložiť si ich, predvyplniť ich do nového týždňa a preniesť
+úlohy z iného obdobia.</p>
+
+<p>Ktorú verziu máte nainštalovanú, zistíte priamo v okne — <strong>vpravo hore sa
+drobným písmom zobrazuje verzia</strong> (napr. <em>PWA filter v 27.11.2026</em>).
+Ak tam verziu nevidíte, máte starú záložku — zmažte ju a pretiahnite novú
+z inštalačnej stránky.</p>
+
+<h3>Nová ponuka na timesheete</h3>
+
+<p>Klik na záložku <strong>PWA filter</strong> na timesheete <em>bez otvoreného dialógu</em>
+už neponúka len uloženie množiny — otvorí sa okno <em>PWA filter — timesheet</em>
+s týmito možnosťami (zobrazia sa len tie, ktoré majú v danej situácii zmysel):</p>
+
+<table>
+  <tr><th>Tlačidlo</th><th>Čo robí</th></tr>
+  <tr><td><strong>Uložiť množinu + hodiny</strong></td>
+      <td>Uloží úlohy z timesheetu ako množinu (rovnako ako doteraz) a navyše k nim
+          zapamätá aj <strong>Actual hodiny za aktuálny týždeň</strong> po dňoch po–ne.
+          Hodiny sa ukladajú vo vašom prehliadači, zvlášť pre každé obdobie
+          (Period z banneru stránky) a zároveň ako „posledné uložené“.</td></tr>
+  <tr><td><strong>Predvyplniť hodiny</strong></td>
+      <td>Zapíše uložené Actual hodiny späť do timesheetu — podľa dňa v týždni,
+          takže sedia aj v inom období. Berie sa aktuálne obdobie; ak preň hodiny
+          nie sú, použijú sa posledné uložené. Bunky, ktoré už hodnotu majú, sa
+          <em>neprepisujú</em> — prepísanie ponúkne až po potvrdení. Vyplní sa len
+          <em>Actual</em>, súčty (Total work) si dopočíta PWA samo.
+          <strong>Na záver treba kliknúť Save</strong> — kým neuložíte, nič nie je
+          zapísané na serveri.</td></tr>
+  <tr><td><strong>Prevziať úlohy z iného TS</strong></td>
+      <td>Zobrazí zoznam vašich ostatných timesheetov; po výbere zdroja zistí,
+          ktoré úlohy v aktuálnom timesheete chýbajú, sám otvorí dialóg
+          <em>Add an Existing Task</em>, chýbajúce úlohy v ňom zaškrtne a pokúsi sa
+          aj sám potvrdiť OK. Ideálne na začiatok nového týždňa.</td></tr>
+  <tr><td><strong>Prevziať úlohy z iného TS s hodnotami</strong></td>
+      <td>To isté, ale zo zdrojového timesheetu prenesie aj <strong>Actual hodiny</strong> —
+          po pridaní úloh sa automaticky predvyplnia. Skontrolujte dni po–ne
+          a uložte cez <strong>Save</strong>.</td></tr>
+  <tr><td><strong>Vymazať hodiny na timesheete</strong></td>
+      <td>Vynuluje všetky Actual bunky v timesheete a zmaže aj hodiny uložené
+          v prehliadači. Úlohy (riadky) ostávajú. Hodí sa, keď ste si týždeň
+          „rozpracovali“ zle a chcete začať odznova. Zmenu potvrdíte cez Save.</td></tr>
+  <tr><td><strong>Vymazať úlohy z timesheetu</strong></td>
+      <td>Zmaže <em>všetky riadky</em> timesheetu <strong>priamo na serveri</strong>
+          a obnoví stránku. Pozor: je to nevratné a neuložené zmeny v tabuľke sa
+          stratia — preto sa pýta na potvrdenie. Používajte, len keď chcete
+          timesheet naozaj vyprázdniť (napr. po omylom prevzatých úlohách).</td></tr>
+</table>
+
+<h3>Typický postup — nový týždeň za minútu</h3>
+
+<ol>
+  <li>V týždni, ktorý už máte pekne vyplnený, kliknite na <strong>PWA filter</strong>
+      → <em>Uložiť množinu + hodiny</em>.</li>
+  <li>V novom (prázdnom) týždni kliknite na <strong>PWA filter</strong>
+      → <em>Prevziať úlohy z iného TS s hodnotami</em> a vyberte zdrojový týždeň.</li>
+  <li>Úlohy sa pridajú a hodiny predvyplnia — skontrolujte dni, upravte odchýlky
+      a kliknite <strong>Save</strong>.</li>
+</ol>
+
+<h3>Na čo si dať pozor</h3>
+
+<ul>
+  <li>Predvyplnené hodiny sú len <em>návrh v tabuľke</em> — na server sa dostanú
+      až tlačidlom <strong>Save</strong>.</li>
+  <li>Hodiny sa ukladajú vo vašom prehliadači (ako množiny) — na inom počítači
+      či v inom prehliadači ich treba uložiť znova.</li>
+  <li>Prenáša a predvypĺňa sa len <strong>Actual</strong>; plánované hodnoty a súčty
+      počíta PWA.</li>
+  <li><em>Vymazať úlohy z timesheetu</em> maže na serveri — čítajte potvrdzovacie
+      okno pozorne.</li>
+</ul>
 
 </body>
 </html>
